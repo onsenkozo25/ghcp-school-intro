@@ -1,0 +1,31 @@
+:root {
+  --color-red: #e63946;
+  --color-pink: #f4458a;
+  --color-orange: #f6a020;
+  --color-yellow: #f4c430;
+  --color-teal: #0f9d94;
+  --color-navy: #1d2b3a;
+  --color-cream: #faf6f0;
+  --color-white: #ffffff;
+
+  --font-heading: "Fraunces", "Noto Sans JP", serif;
+  --font-body: "Noto Sans JP", sans-serif;
+
+  --container: 1160px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+
+  --space-2xs: 0.375rem;
+  --space-xs: 0.625rem;
+  --space-sm: 0.875rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+
+  --shadow-soft: 0 8px 22px rgba(29, 43, 58, 0.12);
+  --shadow-strong: 0 14px 34px rgba(29, 43, 58, 0.18);
+
+  --ease-out: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}

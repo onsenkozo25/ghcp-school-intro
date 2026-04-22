@@ -1,0 +1,211 @@
+/* ============================================================
+   マルコ: 半円アイコンキャラクター
+   画面左下に常駐し、スクロールとクリックで表情・セリフが変化します。
+   ============================================================ */
+
+.marco {
+  position: fixed;
+  left: clamp(0.75rem, 2vw, 1.5rem);
+  bottom: clamp(0.75rem, 2vw, 1.5rem);
+  z-index: 80;
+  display: grid;
+  grid-template-columns: auto minmax(0, 18rem);
+  align-items: end;
+  gap: 0.75rem;
+  pointer-events: none;
+  font-family: var(--font-body);
+}
+
+.marco > * {
+  pointer-events: auto;
+}
+
+.marco-body {
+  width: clamp(88px, 11vw, 128px);
+  height: auto;
+  filter: drop-shadow(0 10px 18px rgba(29, 43, 58, 0.22));
+  cursor: pointer;
+  user-select: none;
+  transform-origin: 50% 100%;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.marco-body:hover {
+  transform: translateY(-2px) rotate(-2deg);
+}
+
+.marco-body:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.marco[data-state='hopping'] .marco-body {
+  animation: marco-hop 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes marco-hop {
+  0%   { transform: translateY(0) rotate(0deg); }
+  40%  { transform: translateY(-14px) rotate(-4deg); }
+  70%  { transform: translateY(-4px) rotate(3deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* 目: 瞬きは <g class="marco-eyes"> 全体を scaleY で潰す */
+.marco-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: marco-blink 5.4s infinite;
+}
+
+@keyframes marco-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  94%, 97% { transform: scaleY(0.08); }
+}
+
+/* 瞳: JS からは translate(x,y) を inline style で注入して視線を操作 */
+.marco-pupils {
+  transition: transform 180ms ease;
+}
+
+/* 困り顔: クリック連打で発火 */
+.marco[data-state='dizzy'] .marco-eyes {
+  animation: marco-dizzy 600ms ease-in-out;
+}
+
+@keyframes marco-dizzy {
+  0%, 100% { transform: rotate(0deg) scaleY(1); }
+  25% { transform: rotate(-12deg) scaleY(0.8); }
+  50% { transform: rotate(0deg) scaleY(0.4); }
+  75% { transform: rotate(12deg) scaleY(0.8); }
+}
+
+/* 吹き出し */
+.marco-bubble {
+  position: relative;
+  padding: 0.75rem 0.95rem;
+  background: #ffffff;
+  color: var(--color-navy, #1d2b3a);
+  border: 2px solid var(--color-navy, #1d2b3a);
+  border-radius: 18px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  max-width: 18rem;
+  box-shadow: 4px 4px 0 rgba(29, 43, 58, 0.12);
+  opacity: 0;
+  transform: translateY(6px) scale(0.96);
+  transition: opacity 220ms ease, transform 220ms ease;
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+.marco[data-bubble='visible'] .marco-bubble {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* 吹き出しの尻尾（左向き） */
+.marco-bubble::before,
+.marco-bubble::after {
+  content: '';
+  position: absolute;
+  left: -14px;
+  bottom: 14px;
+  border-style: solid;
+  border-width: 8px 14px 8px 0;
+  border-color: transparent var(--color-navy, #1d2b3a) transparent transparent;
+}
+
+.marco-bubble::after {
+  left: -10px;
+  border-color: transparent #ffffff transparent transparent;
+}
+
+.marco-bubble p {
+  margin: 0;
+}
+
+.marco-bubble .marco-bubble-hint {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  color: rgba(29, 43, 58, 0.6);
+  font-weight: 400;
+}
+
+/* 閉じるボタン */
+.marco-close {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--color-navy, #1d2b3a);
+  background: #ffffff;
+  color: var(--color-navy, #1d2b3a);
+  font-size: 0.7rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+
+.marco-close:hover,
+.marco-close:focus-visible {
+  background: var(--color-yellow, #f4c430);
+  outline: none;
+}
+
+/* モバイル: 右下に縮小表示し、吹き出しは上方向へ */
+@media (max-width: 640px) {
+  .marco {
+    left: auto;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    grid-template-columns: minmax(0, 14rem) auto;
+    grid-template-areas: 'bubble body';
+  }
+
+  .marco-bubble {
+    grid-area: bubble;
+    max-width: 14rem;
+    font-size: 0.8rem;
+  }
+
+  .marco-body {
+    grid-area: body;
+    width: 78px;
+  }
+
+  /* 尻尾を右向きに反転 */
+  .marco-bubble::before,
+  .marco-bubble::after {
+    left: auto;
+    right: -14px;
+    border-width: 8px 0 8px 14px;
+    border-color: transparent transparent transparent var(--color-navy, #1d2b3a);
+  }
+
+  .marco-bubble::after {
+    right: -10px;
+    border-color: transparent transparent transparent #ffffff;
+  }
+}
+
+/* アクセシビリティ: アニメを抑制 */
+@media (prefers-reduced-motion: reduce) {
+  .marco-eyes,
+  .marco[data-state='hopping'] .marco-body,
+  .marco[data-state='dizzy'] .marco-eyes {
+    animation: none !important;
+  }
+
+  .marco-bubble {
+    transition: opacity 120ms linear;
+    transform: none !important;
+  }
+
+  .marco-body {
+    transition: none;
+  }
+}
