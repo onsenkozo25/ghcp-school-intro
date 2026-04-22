@@ -3,10 +3,14 @@
   "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
   "remoteUser": "node",
   "runArgs": ["--init"],
-  "forwardPorts": [4321],
+  "forwardPorts": [4321, 8000],
   "portsAttributes": {
     "4321": {
       "label": "Astro dev server",
+      "onAutoForward": "openBrowser"
+    },
+    "8000": {
+      "label": "Static preview server",
       "onAutoForward": "openBrowser"
     }
   },
